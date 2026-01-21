@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>JS Day 1 Project</title>
+
+<style>
+body {
+  margin: 0;
+  height: 100vh;
+  font-family: Arial, sans-serif;
+  background: linear-gradient(135deg,#0f2027,#203a43,#2c5364);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: white;
+}
+
+.card {
+  width: 320px;
+  background: rgba(255,255,255,0.12);
+  padding: 25px;
+  border-radius: 12px;
+  box-shadow: 0 0 15px rgba(0,0,0,0.5);
+  text-align: center;
+}
+
+button {
+  width: 100%;
+  padding: 12px;
+  margin-top: 15px;
+  border: none;
+  border-radius: 8px;
+  background: #00e5ff;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+input, select {
+  width: 100%;
+  padding: 10px;
+  margin-top: 10px;
+  border-radius: 6px;
+  border: none;
+}
+
+.hidden {
+  display: none;
+}
+</style>
+</head>
+
+<body>
+
+<!-- HOME -->
+<div class="card" id="home">
+  <h2>JS Day 1 Project</h2>
+  <button onclick="show('number')">Number Operations</button>
+  <button onclick="show('grade')">Grade Calculator</button>
+  <button onclick="show('calc')">Simple Calculator</button>
+</div>
+
+<!-- NUMBER -->
+<div class="card hidden" id="number">
+  <h3>Number Operations</h3>
+  <input type="number" id="num">
+  <button onclick="numberCalc()">Calculate</button>
+  <p id="numResult"></p>
+  <button onclick="back()">⬅ Back</button>
+</div>
+
+<!-- GRADE -->
+<div class="card hidden" id="grade">
+  <h3>Grade Calculator</h3>
+  <input type="number" id="marks">
+  <button onclick="gradeCalc()">Check</button>
+  <p id="gradeResult"></p>
+  <button onclick="back()">⬅ Back</button>
+</div>
+
+<!-- CALC -->
+<div class="card hidden" id="calc">
+  <h3>Calculator</h3>
+  <input type="number" id="a">
+  <input type="number" id="b">
+  <select id="op">
+    <option value="+">+</option>
+    <option value="-">-</option>
+    <option value="*">*</option>
+    <option value="/">/</option>
+  </select>
+  <button onclick="calc()">Result</button>
+  <p id="calcResult"></p>
+  <button onclick="back()">⬅ Back</button>
+</div>
+
+<script>
+function show(page) {
+  home.classList.add("hidden");
+  number.classList.add("hidden");
+  grade.classList.add("hidden");
+  calc.classList.add("hidden");
+
+  document.getElementById(page).classList.remove("hidden");
+}
+
+function back() {
+  home.classList.remove("hidden");
+  number.classList.add("hidden");
+  grade.classList.add("hidden");
+  calc.classList.add("hidden");
+}
+
+function numberCalc() {
+  let n = Number(num.value);
+  let f = 1;
+  for (let i = 1; i <= n; i++) f *= i;
+
+  numResult.innerHTML =
+    `Square: ${n*n}<br>Cube: ${n*n*n}<br>Factorial: ${f}`;
+}
+
+function gradeCalc() {
+  let m = Number(marks.value);
+  gradeResult.innerText =
+    m>=90?"Grade A":m>=75?"Grade B":m>=50?"Grade C":"Fail";
+}
+
+function calc() {
+  let x = Number(a.value);
+  let y = Number(b.value);
+  let o = op.value;
+  let r;
+
+  switch(o){
+    case "+": r=x+y; break;
+    case "-": r=x-y; break;
+    case "*": r=x*y; break;
+    case "/": r=x/y; break;
+  }
+  calcResult.innerText = "Result: " + r;
+}
+</script>
+
+</body>
+</html>
